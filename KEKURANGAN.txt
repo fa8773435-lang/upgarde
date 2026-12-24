@@ -1,0 +1,9 @@
+STATUS TEMPA (versi 5, rilis untuk deploy)
+
+Diperbaiki: tanpa server, fitur push/akun/coach dinonaktifkan dengan penjelasan; spanduk pengingat dipendekkan dan hanya di Hari ini; menu bawah rapi di layar 320 px; folder data dibuat otomatis.
+
+Lolos uji: 31 pemeriksaan fitur di Chromium, pengiriman pengingat (tiruan), melewati yang sudah selesai, permintaan tunda diterima server.
+
+Belum diuji: notifikasi di HP asli (termasuk tombol Tunda), coach AI dengan kunci asli, Safari/iPhone, hosting Railway.
+
+Keterbatasan: sinkron manual; foto tidak ikut sinkron; belum ada reset kata sandi.

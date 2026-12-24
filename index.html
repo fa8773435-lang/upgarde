@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pelacak kebiasaan harian untuk upgrade diri: olahraga, tidur, skincare, Al-Quran, jurnal, bahasa Inggris, public speaking dan problem solving.">
+<meta name="theme-color" content="#fff7ef">
+<title>Tempa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tempa">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:20px">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser kamu.</p></noscript>
+<main>
+  <header class="top">
+    <div><h1 id="greet">Halo!</h1><p class="sub" id="date"></p></div>
+    <button class="alt icon" id="theme" data-act="theme" type="button" aria-label="Ganti tema">🌓</button>
+  </header>
+
+  <div class="chips" aria-label="Ringkasan">
+    <span class="chip" id="cStreak">🔥 0 hari</span>
+    <span class="chip" id="cLvl">⭐ Level 1</span>
+    <span class="chip" id="cXp">✨ 0 XP</span>
+  </div>
+  <div class="bar slim" role="progressbar" aria-label="Progres level" aria-valuemin="0" aria-valuemax="100" id="lvlWrap"><i id="lvlbar"></i></div>
+
+  <div class="alert" id="alert" role="status" hidden></div>
+
+  <nav class="daynav" aria-label="Pilih tanggal">
+    <button class="alt icon" type="button" data-act="day" data-d="-1" aria-label="Hari sebelumnya">‹</button>
+    <button class="alt" type="button" data-act="today" id="dlabel">Hari ini</button>
+    <button class="alt icon" type="button" data-act="day" data-d="1" id="next" aria-label="Hari berikutnya">›</button>
+  </nav>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Menu utama">
+    <button class="on" role="tab" aria-selected="true" data-act="tab" data-p="t1" type="button">🏠 Hari ini</button>
+    <button role="tab" aria-selected="false" tabindex="-1" data-act="tab" data-p="t2" type="button">📚 Belajar</button>
+    <button role="tab" aria-selected="false" tabindex="-1" data-act="tab" data-p="t3" type="button">💬 Coach</button>
+    <button role="tab" aria-selected="false" tabindex="-1" data-act="tab" data-p="t4" type="button">📈 Progres</button>
+  </div>
+
+  <!-- TAB 1: HARI INI -->
+  <section class="pane" id="t1" role="tabpanel">
+    <div class="card hero">
+      <div class="ring" id="ring" role="img" aria-label="Progres hari ini"><b id="pct">0%</b></div>
+      <div>
+        <h2 id="msg">Yuk mulai hari ini</h2>
+        <p class="sub" id="left"></p>
+        <button class="alt" id="notifBtn" data-act="notif" type="button">🔔 Aktifkan pengingat</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="between"><h2>Kegiatan</h2><button class="alt sm" id="edit" data-act="edit" type="button">Atur</button></div>
+      <div id="habits"></div>
+      <div class="row" id="hform" hidden>
+        <input type="text" id="hemo" maxlength="4" value="⭐" aria-label="Emoji" style="max-width:70px">
+        <input type="text" id="hname" maxlength="40" placeholder="Nama kegiatan baru" aria-label="Nama kegiatan">
+        <button type="button" data-act="addh">Tambah</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="between"><h2>💧 Minum air</h2>
+        <span class="row"><button class="alt sm" type="button" data-act="wg" data-d="-1" aria-label="Kurangi target">−</button><span class="sub" id="wgT"></span><button class="alt sm" type="button" data-act="wg" data-d="1" aria-label="Tambah target">+</button></span>
+      </div>
+      <div class="cups" id="cups"></div><p class="sub" id="cupsT"></p>
+    </div>
+
+    <div class="card">
+      <h2>🙂 Mood</h2><div class="moods" id="moods"></div>
+      <h2 style="margin-top:14px"><label for="sleep">😴 Jam tidur semalam</label></h2>
+      <div class="row"><input type="number" id="sleep" min="0" max="24" step="0.5" inputmode="decimal" placeholder="mis. 7.5"><span class="sub" id="sleepT"></span></div>
+    </div>
+
+    <div class="card">
+      <h2><label for="grat">🙏 Jurnal syukur</label></h2>
+      <textarea id="grat" maxlength="1000" placeholder="Tulis 3 hal yang kamu syukuri hari ini..."></textarea>
+      <div class="row"><button class="alt" id="gsave" data-act="fsave" type="button">Simpan</button><span class="sub" id="gcount"></span></div>
+      <p class="q" id="quote"></p>
+    </div>
+  </section>
+
+  <!-- TAB 2: BELAJAR -->
+  <section class="pane" id="t2" role="tabpanel" hidden>
+    <div class="card">
+      <h2>🔬 Riset harian</h2>
+      <p class="sub">Ide topik: <b id="topic"></b> <button class="alt sm" type="button" data-act="usetopic">Pakai</button></p>
+      <input type="text" id="rtopic" maxlength="120" placeholder="Topik riset" aria-label="Topik riset">
+      <textarea id="rnote" maxlength="1500" placeholder="Apa temuan utama dari jurnal hari ini?" aria-label="Catatan riset"></textarea>
+      <div class="row"><a class="btn" id="scholar" target="_blank" rel="noopener noreferrer">Cari di Google Scholar</a><button class="alt" id="rsave" data-act="fsave" type="button">Simpan catatan</button></div>
+      <h2 style="margin-top:14px">Catatan terakhir</h2><ul id="nlist"></ul>
+    </div>
+
+    <div class="card">
+      <h2>🇬🇧 Kata Inggris hari ini</h2>
+      <p><b id="w1"></b> <span class="sub" id="w2"></span></p><p class="q" id="w3"></p>
+      <div class="row"><button class="alt" id="wknow" data-act="wknow" type="button">Sudah hafal</button><button class="alt" data-act="wnext" type="button">Kata lain</button><span class="sub" id="wcount"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>⏱️ Timer fokus</h2>
+      <div class="row center"><button class="alt sm on" data-act="mode" data-m="focus" id="mfocus" type="button">Fokus 25</button><button class="alt sm" data-act="mode" data-m="break" id="mbreak" type="button">Istirahat 5</button></div>
+      <div class="timer" id="tm" role="timer" aria-live="off">25:00</div>
+      <div class="row center"><button id="tgo" data-act="tgo" type="button">Mulai</button><button class="alt" data-act="trs" type="button">Reset</button></div>
+      <p class="sub center" id="tinfo"></p>
+    </div>
+
+    <div class="card"><h2>💡 Saran kegiatan seru</h2><ul id="sugg"></ul><button class="alt" data-act="more" type="button">Saran lain</button></div>
+  </section>
+
+  <!-- TAB 3: COACH -->
+  <section class="pane" id="t3" role="tabpanel" hidden>
+    <div class="card">
+      <h2>🧠 Selesaikan masalah pelan-pelan</h2>
+      <textarea id="q1" maxlength="500" placeholder="1. Apa masalahnya, secara singkat dan faktual?" aria-label="Masalah"></textarea>
+      <select id="emo" aria-label="Perasaan"><option value="">2. Apa yang kamu rasakan?</option><option value="marah">Marah</option><option value="cemas">Cemas</option><option value="sedih">Sedih</option><option value="malu">Malu / minder</option><option value="lelah">Lelah / overwhelmed</option></select>
+      <textarea id="q3" maxlength="500" placeholder="3. Mana fakta, mana asumsi?" aria-label="Fakta dan asumsi"></textarea>
+      <textarea id="q4" maxlength="600" placeholder="4. Tulis 3 opsi solusi (satu per baris)" aria-label="Opsi solusi"></textarea>
+      <textarea id="q5" maxlength="300" placeholder="5. Langkah kecil pertama hari ini?" aria-label="Langkah pertama"></textarea>
+      <div class="row"><button data-act="coach" type="button">Beri umpan balik</button><button class="alt" data-act="cclear" type="button">Kosongkan</button></div>
+      <div class="tip" id="coachout" role="status" hidden></div>
+      <h2 style="margin-top:14px">Refleksi terakhir</h2><ul id="refl"></ul>
+    </div>
+    <div class="card"><h2>🎤 Latihan public speaking</h2><p id="sp"></p><button class="alt" data-act="spn" type="button">Topik lain</button><p class="sub">Bicara 2 menit dengan pola Poin - Alasan - Contoh - Poin. Rekam, dengar ulang.</p></div>
+    <div class="card"><h2>🌬️ Tenangkan diri</h2><div class="breath" id="br" aria-live="polite">Siap?</div><div class="row center"><button id="brgo" data-act="breath" type="button">Mulai napas 4-4-6</button></div></div>
+  </section>
+
+  <!-- TAB 4: PROGRES -->
+  <section class="pane" id="t4" role="tabpanel" hidden>
+    <div class="card"><h2>📊 7 hari terakhir</h2><div class="week" id="week"></div></div>
+    <div class="card"><h2>🗓️ 5 minggu terakhir</h2><div class="hm" id="hm"></div><p class="sub">Makin pekat, makin banyak kegiatan selesai.</p></div>
+    <div class="card"><h2>📌 Ringkasan</h2><div class="sums" id="sums"></div></div>
+    <div class="card">
+      <h2>🎯 Target</h2>
+      <div class="row"><input type="text" id="gname" maxlength="60" placeholder="Nama target (mis. Khatam juz 30)" aria-label="Nama target"><input type="number" id="gdays" min="1" max="365" inputmode="numeric" placeholder="Hari" aria-label="Jumlah hari" style="max-width:100px"></div>
+      <button data-act="gset" type="button">Mulai target</button>
+      <div id="gbox" style="margin-top:10px"></div><p class="sub">Hari berhasil = minimal 80% kegiatan selesai.</p>
+    </div>
+    <div class="card"><h2>🏅 Badge</h2><div class="badges" id="badges"></div></div>
+    <div class="card">
+      <h2>🗂️ Data</h2>
+      <div class="row"><input type="text" id="uname" maxlength="30" placeholder="Namamu" aria-label="Namamu"><button class="alt" data-act="usave" type="button">Simpan nama</button></div>
+      <div class="row" style="margin-top:8px"><button class="alt" data-act="export" type="button">Ekspor data</button><button class="alt" data-act="import" type="button">Impor data</button><button class="alt" id="reset" data-act="reset" type="button">Hapus semua data</button></div>
+      <input type="file" id="file" accept="application/json,.json" hidden>
+      <p class="sub">Data tersimpan di browser perangkat ini. Ekspor secara berkala sebagai cadangan.</p>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="extra.js"></script>
+<script src="app.js"></script>
+<script src="more.js"></script>
+</body>
+</html>

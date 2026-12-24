@@ -1,0 +1,23 @@
+DEPLOY TEMPA LEWAT GITHUB
+
+Penting: GitHub Pages hanya menjalankan file statis, sedangkan Tempa punya server.
+Cara A (semua fitur): kode di GitHub, dijalankan Railway.
+Cara B (gratis, tanpa server): GitHub Pages; tanpa pengingat push, akun, sinkron, dan coach AI.
+
+CARA A
+1. Ekstrak zip.
+2. Di github.com: + > New repository, nama "tempa", pilih Private, Create.
+3. Klik "uploading an existing file", seret ISI folder tempa (server.js, package.json, package-lock.json, folder public), lalu Commit changes.
+4. Di railway.com (masuk dengan GitHub): New Project > Deploy from GitHub repo > tempa.
+5. Tambahkan Volume pada service, mount path /data.
+6. Variables: DATA_DIR=/data, ACCESS_CODE=rahasiamu, CONTACT=mailto:emailmu, ANTHROPIC_API_KEY (opsional, berbayar).
+7. Settings > Networking > Generate Domain.
+8. Buka alamatnya di HP, pasang ke Layar Utama, daftar akun di tab Progres, aktifkan pengingat.
+
+CARA B
+1. Buat repository PUBLIC, misalnya "tempa-web".
+2. Unggah ISI folder public (index.html harus di paling atas).
+3. Settings > Pages > Source: Deploy from a branch > main, / (root) > Save.
+4. Tunggu beberapa menit, buka https://USERNAME.github.io/tempa-web/
+
+Memperbarui: unggah ulang file yang berubah, lalu commit. Jangan unggah data.json atau tempa.db.
